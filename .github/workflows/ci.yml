@@ -10,23 +10,24 @@ jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v3
-
-    - name: Set up Python
-      uses: actions/setup-python@v4
+    - uses: actions/checkout@v4
       with:
-        python-version: "3.10"
+        fetch-depth: 0
 
     - name: Download QIIME 2 environment file
       run: |
-        wget https://raw.githubusercontent.com/qiime2/distributions/refs/heads/dev/2025.4/amplicon/released/qiime2-amplicon-ubuntu-latest-conda.yml -O qiime2-env.yml
+        wget https://raw.githubusercontent.com/qiime2/distributions/refs/heads/dev/2026.1/amplicon/released/qiime2-amplicon-ubuntu-latest-conda.yml -O qiime2-env.yml
 
     - name: Set up Conda
-      uses: conda-incubator/setup-miniconda@v2
+      uses: conda-incubator/setup-miniconda@v3
       with:
+        python-version: "3.10"
+        conda-remove-defaults: true
+        auto-activate-base: false
         activate-environment: test-env
         environment-file: qiime2-env.yml
-        auto-activate-base: false
+        mamba-version: "*"
+        use-mamba: true
 
     - name: Install dependencies
       shell: bash -l {0}
@@ -50,23 +51,29 @@ jobs:
     needs: lint
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v3
-
-    - name: Set up Python
-      uses: actions/setup-python@v4
+    - uses: actions/checkout@v4
       with:
-        python-version: "3.10"
+        fetch-depth: 0
+
+   # - name: Set up Python
+   #   uses: actions/setup-python@v4
+   #   with:
+   #     python-version: "3.10"
 
     - name: Download QIIME 2 environment file
       run: |
-        wget https://raw.githubusercontent.com/qiime2/distributions/refs/heads/dev/2025.4/amplicon/released/qiime2-amplicon-ubuntu-latest-conda.yml -O qiime2-env.yml
+        wget https://raw.githubusercontent.com/qiime2/distributions/refs/heads/dev/2026.1/amplicon/released/qiime2-amplicon-ubuntu-latest-conda.yml -O qiime2-env.yml
 
     - name: Set up Conda
-      uses: conda-incubator/setup-miniconda@v2
+      uses: conda-incubator/setup-miniconda@v3
       with:
+        python-version: "3.10"
+        conda-remove-defaults: true
+        auto-activate-base: false
         activate-environment: test-env
         environment-file: qiime2-env.yml
-        auto-activate-base: false
+        mamba-version: "*"
+        use-mamba: true
 
     - name: Install dependencies
       shell: bash -l {0}
